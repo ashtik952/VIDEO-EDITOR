@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Custom Video Editor (UI Demo)</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background: #222;
+    color: #ddd;
+    margin: 0; padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  h1 {
+    margin-bottom: 1rem;
+  }
+  #videoContainer {
+    max-width: 800px;
+    width: 100%;
+    background: #111;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 0 15px #00afef;
+  }
+  video {
+    width: 100%;
+    border-radius: 10px;
+    background: black;
+  }
+  .controls {
+    margin-top: 1rem;
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  label {
+    font-weight: bold;
+    font-size: 0.9rem;
+  }
+  input[type=range], input[type=color] {
+    width: 150px;
+  }
+  button {
+    background: #00afef;
+    border: none;
+    padding: 0.7rem 1.2rem;
+    border-radius: 25px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.3s;
+  }
+  button:hover {
+    background: #0089bf;
+  }
+</style>
+</head>
+<body>
+
+<h1>Custom Video Editor UI Demo</h1>
+
+<div id="videoContainer">
+  <video id="video" controls>
+    <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.webm" type="video/webm">
+    Your browser does not support the video tag.
+  </video>
+  <div class="controls">
+    <label>Brightness
+      <input type="range" id="brightness" min="50" max="150" value="100">
+    </label>
+    <label>Contrast
+      <input type="range" id="contrast" min="50" max="150" value="100">
+    </label>
+    <label>Tint
+      <input type="color" id="tint" value="#ffffff">
+    </label>
+    <button id="resetBtn" title="Reset all filters">Reset</button>
+  </div>
+</div>
+
+<script>
+  const video = document.getElementById('video');
+  const brightness = document.getElementById('brightness');
+  const contrast = document.getElementById('contrast');
+  const tint = document.getElementById('tint');
+  const resetBtn = document.getElementById('resetBtn');
+
+  function applyFilters() {
+    // Applying CSS filters and tint overlay using actual CSS variables and mix blend mode for color overlay is better but here simple filters used
+    video.style.filter = `brightness(${brightness.value}%) contrast(${contrast.value}%)`;
+    video.style.backgroundColor = tint.value;
+  }
+
+  brightness.addEventListener('input', applyFilters);
+  contrast.addEventListener('input', applyFilters);
+  tint.addEventListener('input', () => {
+    video.style.backgroundColor = tint.value;
+  });
+
+  resetBtn.addEventListener('click', () => {
+    brightness.value = 100;
+    contrast.value = 100;
+    tint.value = '#ffffff';
+    applyFilters();
+  });
+
+  applyFilters();
+</script>
+
+</body>
+</html>
